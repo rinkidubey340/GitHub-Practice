@@ -5,24 +5,21 @@ on:
     branches:
       - main
 
+env:
+  APP_ENV: Learning
+
 jobs:
   first-job:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Create a file
-        run: echo "Hello from GitHub Actions!" > hello.txt
+      - name: Show Environment
+        run: echo "Environment is $APP_ENV"
 
-      - name: Upload Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: my-first-artifact
-          path: hello.txt
+      - name: Show Application
+        run: echo "Application is ${{ vars.APP_NAME }}"
 
       - name: Use Secret
         env:
           MY_SECRET: ${{ secrets.MY_SECRET }}
         run: echo "Secret is configured"
-
-      - name: Use Variable
-        run: echo "Application name is ${{ vars.APP_NAME }}"
