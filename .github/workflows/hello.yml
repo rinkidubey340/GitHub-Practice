@@ -23,3 +23,6 @@ jobs:
         env:
           MY_SECRET: ${{ secrets.MY_SECRET }}
         run: echo "Secret is configured"
+
+      - name: Use Variable
+        run: echo "Application name is ${{ vars.APP_NAME }}"
