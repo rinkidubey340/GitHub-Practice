@@ -4,10 +4,13 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
 
 jobs:
   hello:
     runs-on: ubuntu-latest
     steps:
       - name: Welcome
-        run: echo "Hello GitHub Actions Automatically!"
+        run: echo "Hello GitHub Actions!"
