@@ -8,15 +8,13 @@ on:
 jobs:
   first-job:
     runs-on: ubuntu-latest
-    steps:
-      - name: Step 1
-        run: echo "This is First Job"
 
-      - name: Step 2
-        run: echo "Learning GitHub Actions"
-
-  second-job:
-    runs-on: ubuntu-latest
     steps:
-      - name: Step 1
-        run: echo "This is Second Job"
+      - name: Create a file
+        run: echo "Hello from GitHub Actions!" > hello.txt
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: my-first-artifact
+          path: hello.txt
