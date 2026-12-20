@@ -18,3 +18,8 @@ jobs:
         with:
           name: my-first-artifact
           path: hello.txt
+
+      - name: Use Secret
+        env:
+          MY_SECRET: ${{ secrets.MY_SECRET }}
+        run: echo "Secret is configured"
