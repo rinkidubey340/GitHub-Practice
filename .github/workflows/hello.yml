@@ -6,13 +6,22 @@ on:
       - main
 
 jobs:
-  first-job:
+  build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Always Run
-        run: echo "This step always runs"
+      - name: Build
+        run: echo "Build completed"
 
-      - name: Conditional Step
-        if: success()
-        run: echo "Previous step succeeded!"
+  test:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Test
+        run: echo "Test completed"
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - name: Deploy
+        run: echo "Deploy completed"
