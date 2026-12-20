@@ -5,21 +5,14 @@ on:
     branches:
       - main
 
-env:
-  APP_ENV: Learning
-
 jobs:
   first-job:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Show Environment
-        run: echo "Environment is $APP_ENV"
+      - name: Always Run
+        run: echo "This step always runs"
 
-      - name: Show Application
-        run: echo "Application is ${{ vars.APP_NAME }}"
-
-      - name: Use Secret
-        env:
-          MY_SECRET: ${{ secrets.MY_SECRET }}
-        run: echo "Secret is configured"
+      - name: Conditional Step
+        if: success()
+        run: echo "Previous step succeeded!"
